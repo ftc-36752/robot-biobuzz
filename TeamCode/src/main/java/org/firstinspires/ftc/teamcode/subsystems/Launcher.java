@@ -87,6 +87,10 @@ public class Launcher {
 		return targetRpm;
 	}
 
+	public int getShotCount(){
+		return shotCount;
+	}
+
 	/** Starts spinning up; the feeder starts once the launch motor is up to speed. Safe to call every loop. */
 	public void start() {
 		if (state == State.OFF) setState(State.SPINNING_UP);
