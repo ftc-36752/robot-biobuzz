@@ -3,20 +3,33 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import androidx.annotation.Nullable;
 
 import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
+import org.firstinspires.ftc.robotcore.external.hardware.camera.controls.ExposureControl;
+import org.firstinspires.ftc.robotcore.external.hardware.camera.controls.GainControl;
 import org.firstinspires.ftc.teamcode.utils.Alliance;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
+import java.util.concurrent.TimeUnit;
+
+@Config
 public class Vision {
 	private final AprilTagProcessor aprilTagProcessor;
 	private final VisionPortal visionPortal;
 	@Nullable private TagData currentTag;
+
+	public static long exposure = 20;
+	public static int gain = 200;
+
+	private long lastExposure = -1;
+	private int lastGain = -1;
+	private boolean modeSet = false;
 
 	public static class TagData {
 		public final Alliance.Color alliance;
@@ -42,8 +55,39 @@ public class Vision {
 		FtcDashboard.getInstance().startCameraStream(visionPortal, 0);
 	}
 
+	private void updateCameraControls() {
+		if (visionPortal.getCameraState() != VisionPortal.CameraState.STREAMING) {
+			return;
+		}
+
+		if(!modeSet){
+			ExposureControl exposureControl = visionPortal.getCameraControl(ExposureControl.class);
+			exposureControl.setMode(ExposureControl.Mode.Manual);
+			modeSet = true;
+			if (!modeSet) return;
+		}
+
+		if (exposure != lastExposure) {
+			ExposureControl exposureControl = visionPortal.getCameraControl(ExposureControl.class);
+			if (exposureControl != null) {
+				exposureControl.setExposure(exposure, TimeUnit.MILLISECONDS);
+				lastExposure = exposure;
+			}
+		}
+
+		if (gain != lastGain) {
+			GainControl gainControl = visionPortal.getCameraControl(GainControl.class);
+			if (gainControl != null) {
+				gainControl.setGain(gain);
+				lastGain = gain;
+			}
+		}
+	}
+
 	@Nullable
 	public TagData detect() {
+		updateCameraControls();
+
 		currentTag = null;
 		for (AprilTagDetection detection : aprilTagProcessor.getDetections()) {
 			if (detection instanceof AprilTagClusterDetection) {
