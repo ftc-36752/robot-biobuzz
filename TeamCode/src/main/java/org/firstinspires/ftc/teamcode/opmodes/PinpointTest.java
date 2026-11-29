@@ -1,62 +1,53 @@
 
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
+
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.Robot;
 
 @TeleOp(name = "Pinpoint Test", group = "2Test")
 public class PinpointTest extends OpMode {
-	GoBildaPinpointDriver pinpoint;
+	private Robot robot;
 
 	@Override
-	public void init(){
-		GoBildaPinpointDriver pinpoint =
-				hardwareMap.get(GoBildaPinpointDriver.class, "odometry");
+	public void init() {
+		robot = new Robot(hardwareMap, telemetry);
+		telemetry = robot.telemetry;
 
-		pinpoint.setEncoderResolution(
-				GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD
-		);
+		robot.pedro.follower.setPose(new Pose(0, 0, 0));
 
-		pinpoint.setOffsets(-1.5, 6.0, DistanceUnit.INCH);
-
-		pinpoint.setEncoderDirections(
-				GoBildaPinpointDriver.EncoderDirection.REVERSED,
-				GoBildaPinpointDriver.EncoderDirection.FORWARD
-		);
-
-		pinpoint.resetPosAndIMU();
-
-		telemetry.addLine("Pinpoint detected.");
-		telemetry.addLine("Keep robot still during calibration.");
+		telemetry.addLine("Pedro Pathing initialized.");
+		telemetry.addLine("Keep robot still during initialization.");
 		telemetry.update();
 	}
 
 	@Override
-	public void loop(){
-		pinpoint.update();
+	public void loop() {
+		robot.pedro.update();
 
-		Pose2D position = pinpoint.getPosition();
+		Pose pose = robot.pedro.follower.pose();
 
-		telemetry.addData("Device ID", pinpoint.getDeviceID());
-		telemetry.addData("Device Status", pinpoint.getDeviceStatus());
-		telemetry.addData("Loop Time", pinpoint.getLoopTime());
-		telemetry.addData("Frequency", "%.1f Hz", pinpoint.getFrequency());
+		telemetry.addLine("--- Pedro Pathing ---");
 
-		telemetry.addLine("--- Raw Encoders ---");
-		telemetry.addData("X Encoder", pinpoint.getEncoderX());
-		telemetry.addData("Y Encoder", pinpoint.getEncoderY());
+		telemetry.addData("X", "%.2f in", pose.x());
+		telemetry.addData("Y", "%.2f in", pose.y());
 
-		telemetry.addLine("--- Position ---");
-		telemetry.addData("X", "%.2f in",
-				position.getX(DistanceUnit.INCH));
-		telemetry.addData("Y", "%.2f in",
-				position.getY(DistanceUnit.INCH));
-		telemetry.addData("Heading", "%.2f deg",
-				position.getHeading(AngleUnit.DEGREES));
+		telemetry.addData(
+				"Heading",
+				"%.2f deg",
+				Math.toDegrees(pose.heading())
+		);
+
+		telemetry.addLine("--- Debug ---");
+		telemetry.addData(
+				"Localizer",
+				robot.pedro.follower.debug().localizer().toString()
+		);
 
 		telemetry.update();
 	}
