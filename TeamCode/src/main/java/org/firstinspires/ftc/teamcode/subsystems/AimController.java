@@ -10,7 +10,7 @@ public class AimController {
 	private static final double[][] CALIBRATION = {
 			{70, 2700},
 			{72, 2800},
-			{80, 2800},
+			{80, 2775},
 			{90, 2900}
 	};
 
