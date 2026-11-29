@@ -8,10 +8,10 @@ import com.qualcomm.robotcore.util.Range;
 public class AimController {
 	// Distance (inches), target RPM
 	private static final double[][] CALIBRATION = {
-			{24, 1200},
-			{36, 1450},
-			{48, 1700},
-			{60, 1950}
+			{70, 2700},
+			{72, 2800},
+			{80, 2800},
+			{90, 2900}
 	};
 
 	public static double SMOOTHING_TIME_SECONDS = 0.5;
