@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 
 import com.pedropathing.api.PoseFactory;
@@ -10,6 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import static org.firstinspires.ftc.teamcode.RobotConfig.Autonomous.*;
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Vision;
 import org.firstinspires.ftc.teamcode.utils.PoseStorage;
@@ -23,13 +23,6 @@ public class ScoringAuto extends LinearOpMode {
 		PARK,
 		FINISHED
 	}
-
-	private static final double AUTO_DURATION = 30.0;
-	private static final double PARK_THRESHOLD = 5.0;
-
-	private static final double AIM_DURATION = 1.0;
-	private static final double SHOT_TIMEOUT = 3.0;
-	private static final int TARGET_SHOTS = 4;
 
 	private final ElapsedTime autoTimer = new ElapsedTime();
 	private final ElapsedTime aimTimer = new ElapsedTime();
