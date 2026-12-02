@@ -12,14 +12,12 @@ public abstract class AutoBase<D> extends LinearOpMode {
 	protected AutoContext ctx;
 	protected D data;
 
-	protected abstract D createData();
+	protected D createData(){
+		return null;
+	}
 
 	protected abstract AutoState<D> initialState();
 
-	/**
-	 * The state to transition to when the autonomous reaches
-	 * its configured parking threshold.
-	 */
 	protected AutoState<D> parkState(){
 		return null;
 	}
@@ -29,12 +27,11 @@ public abstract class AutoBase<D> extends LinearOpMode {
 		Robot robot = new Robot(hardwareMap, telemetry);
 		PoseFactory poseFactory = PoseFactory.degrees();
 
-		ctx = new AutoContext(
-				robot,
-				poseFactory
-		);
-
+		ctx = new AutoContext(robot, poseFactory);
 		data = createData();
+
+		AutoState<D> forcedPark = parkState();
+
 		initialise();
 		waitForStart();
 
@@ -44,27 +41,29 @@ public abstract class AutoBase<D> extends LinearOpMode {
 		AutoState<D> state = initialState();
 		state.enter(ctx, data);
 
-		while(opModeIsActive() && !isFinished(state)){
-			telemetry.addData("State", state);
+		while(opModeIsActive() && !state.isFinished()){
+			telemetry.addData("State", state.getClass().getSimpleName());
 			telemetry.addData(
 					"Time Remaining",
 					AUTO_DURATION - ctx.autoTimer.seconds()
 			);
 
-			// Parking override
-			AutoState<D> forcedPark = parkState();
 			if(forcedPark != null
 					&& state != forcedPark
-					&& AUTO_DURATION - ctx.autoTimer.seconds()
-					<= PARK_THRESHOLD){
+					&& AUTO_DURATION - ctx.autoTimer.seconds() <= PARK_THRESHOLD){
 
 				transition(state, forcedPark);
 				state = forcedPark;
 			}
 
-			if(isFinished(state)) break;
-
+			if(state.isFinished()) break;
 			AutoState<D> next = state.update(ctx, data);
+
+			if(next == null){
+				throw new IllegalStateException(
+						state.getClass().getSimpleName() + " returned null"
+				);
+			}
 
 			if(next != state){
 				transition(state, next);
@@ -81,18 +80,11 @@ public abstract class AutoBase<D> extends LinearOpMode {
 	protected void initialise(){
 	}
 
-	protected boolean isFinished(AutoState<D> state) {
-		return state.isFinished();
-	}
-
 	private void transition(
 			AutoState<D> current,
 			AutoState<D> next
 	){
 		current.leave(ctx, data);
-
-		if(next != null){
-			next.enter(ctx, data);
-		}
+		next.enter(ctx, data);
 	}
 }

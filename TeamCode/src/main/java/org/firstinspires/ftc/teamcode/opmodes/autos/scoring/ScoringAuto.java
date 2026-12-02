@@ -3,26 +3,63 @@ package org.firstinspires.ftc.teamcode.opmodes.autos.scoring;
 import com.pedropathing.math.Pose;
 
 import org.firstinspires.ftc.teamcode.opmodes.autos.AutoBase;
+import org.firstinspires.ftc.teamcode.opmodes.autos.AutoContext;
 import org.firstinspires.ftc.teamcode.opmodes.autos.AutoState;
+import org.firstinspires.ftc.teamcode.opmodes.autos.states.AimState;
+import org.firstinspires.ftc.teamcode.opmodes.autos.states.FinishedState;
+import org.firstinspires.ftc.teamcode.opmodes.autos.states.LaunchState;
+import org.firstinspires.ftc.teamcode.opmodes.autos.states.ParkState;
+import org.firstinspires.ftc.teamcode.subsystems.Vision;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 @Autonomous(name = "Scoring Auto", group = "Linear OpMode",
 		preselectTeleOp = "Drive")
-public class ScoringAuto extends AutoBase<ScoringAutoData> {
-	@Override
-	protected ScoringAutoData createData() {
-		return new ScoringAutoData();
-	}
-
-	@Override
-	protected AutoState<ScoringAutoData> initialState(){
-		return ScoringAutoState.WAIT_FOR_TIP;
-	}
+public class ScoringAuto extends AutoBase<Void> {
+	private AutoState<Void> waitForTip;
+	private AutoState<Void> aim;
+	private AutoState<Void> launch;
+	private AutoState<Void> park;
+	private AutoState<Void> finished;
 
 	@Override
 	protected void initialise() {
-		Pose startPose = ctx.poseFactory.of(120, -50, 0);
-		ctx.follower.setPose(startPose);
+		finished = new FinishedState<>();
+
+		park = new ParkState<>(
+				data -> null,
+				finished
+		);
+
+		launch = new LaunchState<>(
+				data -> null,
+				park
+		);
+
+		aim = new AimState<>(
+				data -> null,
+				launch
+		);
+
+		waitForTip = new AutoState<Void>() {
+			@Override
+			public AutoState<Void> update(
+					AutoContext ctx,
+					Void data
+			) {
+				Vision.TagData tag = ctx.robot.vision.detect();
+				return tag != null ? aim : this;
+			}
+		};
+	}
+
+	@Override
+	protected AutoState<Void> initialState() {
+		return waitForTip;
+	}
+
+	@Override
+	protected AutoState<Void> parkState() {
+		return park;
 	}
 }

@@ -7,7 +7,6 @@ package org.firstinspires.ftc.teamcode.opmodes.autos;
  *            Use Void if the state does not require any additional data.
  */
 public interface AutoState<D> {
-
 	/**
 	 * Called once when this state becomes active.
 	 * Use this to initialise timers, start mechanisms, or begin paths.
@@ -23,7 +22,7 @@ public interface AutoState<D> {
 	 * @param ctx  Shared autonomous context.
 	 * @param data Data specific to this autonomous routine.
 	 * @return The next state to transition to, or this to remain in the
-	 *         current state.
+	 * current state.
 	 */
 	AutoState<D> update(AutoContext ctx, D data);
 
@@ -39,7 +38,7 @@ public interface AutoState<D> {
 	/**
 	 * @return Whether this state represents the end of the autonomous.
 	 */
-	default boolean isFinished() {
+	default boolean isFinished(){
 		return false;
 	}
 }
