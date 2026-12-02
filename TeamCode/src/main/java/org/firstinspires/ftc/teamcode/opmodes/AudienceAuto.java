@@ -17,8 +17,8 @@ import org.firstinspires.ftc.teamcode.utils.PoseStorage;
 
 import static com.pedropathing.api.Paths.*;
 
-@Autonomous(name = "Audience Auto", group = "Linear OpMode",
-		preselectTeleOp = "Drive")
+//@Autonomous(name = "Audience Auto", group = "Linear OpMode",
+//		preselectTeleOp = "Drive")
 public class AudienceAuto extends LinearOpMode {
 	private Robot robot;
 
