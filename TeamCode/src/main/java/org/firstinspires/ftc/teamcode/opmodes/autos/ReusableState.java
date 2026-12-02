@@ -30,7 +30,6 @@ public abstract class ReusableState<D, A> implements AutoState<D> {
 	@Override
 	public final AutoState<D> update(AutoContext ctx, D data) {
 		A stateData = dataProvider.apply(data);
-
 		return onUpdate(ctx, stateData) ? next : this;
 	}
 
