@@ -14,8 +14,12 @@ import java.util.function.Function;
 public class AimState<D> extends ReusableState<D, Void> {
 	private final ElapsedTime timer = new ElapsedTime();
 
-	public AimState(Function<D, Void> dataProvider, AutoState<D> next){
-		super(dataProvider, next);
+	public AimState(Function<D, Void> dataProvider, AutoState<D> next) {
+		super("Aim", dataProvider, next);
+	}
+
+	public AimState(String name, Function<D, Void> dataProvider, AutoState<D> next) {
+		super(name, dataProvider, next);
 	}
 
 	@Override

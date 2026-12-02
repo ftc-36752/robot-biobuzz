@@ -42,7 +42,7 @@ public abstract class AutoBase<D> extends LinearOpMode {
 		state.enter(ctx, data);
 
 		while(opModeIsActive() && !state.isFinished()){
-			telemetry.addData("State", state.getClass().getSimpleName());
+			telemetry.addData("State", toSnakeCase(state.getName()).toUpperCase());
 			telemetry.addData(
 					"Time Remaining",
 					AUTO_DURATION - ctx.autoTimer.seconds()
@@ -86,5 +86,13 @@ public abstract class AutoBase<D> extends LinearOpMode {
 	){
 		current.leave(ctx, data);
 		next.enter(ctx, data);
+	}
+
+	private static String toSnakeCase(String input) {
+		return input
+				.replaceAll("([A-Z]+)([A-Z][a-z])", "$1_$2")
+				.replaceAll("([a-z0-9])([A-Z])", "$1_$2")
+				.replaceAll("[\\s-]+", "_")
+				.toLowerCase();
 	}
 }

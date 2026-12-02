@@ -3,15 +3,23 @@ package org.firstinspires.ftc.teamcode.opmodes.autos;
 import java.util.function.Function;
 
 public abstract class ReusableState<D, A> implements AutoState<D> {
+	private final String name;
 	private final Function<D, A> dataProvider;
 	private final AutoState<D> next;
 
 	protected ReusableState(
+			String name,
 			Function<D, A> dataProvider,
 			AutoState<D> next
 	) {
+		this.name = name;
 		this.dataProvider = dataProvider;
 		this.next = next;
+	}
+
+	@Override
+	public String getName(){
+		return name;
 	}
 
 	@Override

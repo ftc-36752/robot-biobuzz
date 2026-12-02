@@ -38,7 +38,7 @@ public class AudienceAuto extends AutoBase<Void> {
 		secondAim = new AimState<>(data -> null, secondLaunch);
 
 		shootMove = new ReusableState<Void, Void>(
-				data -> null, secondAim
+				"Shoot", data -> null, secondAim
 		) {
 			@Override
 			protected void onEnter(AutoContext ctx, Void data){
@@ -70,7 +70,7 @@ public class AudienceAuto extends AutoBase<Void> {
 		};
 
 		collect = new ReusableState<Void, Void>(
-				data -> null, shootMove
+				"Collect", data -> null, shootMove
 		){
 			private Pose collectStart;
 			private Pose collectBack;

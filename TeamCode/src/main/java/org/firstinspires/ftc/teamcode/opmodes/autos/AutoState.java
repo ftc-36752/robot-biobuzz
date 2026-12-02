@@ -8,6 +8,12 @@ package org.firstinspires.ftc.teamcode.opmodes.autos;
  */
 public interface AutoState<D> {
 	/**
+	 * Returns the human-readable name of this state.
+	 * Used for telemetry and debugging to identify the robot's current autonomous phase.
+	 */
+	String getName();
+
+	/**
 	 * Called once when this state becomes active.
 	 * Use this to initialise timers, start mechanisms, or begin paths.
 	 *

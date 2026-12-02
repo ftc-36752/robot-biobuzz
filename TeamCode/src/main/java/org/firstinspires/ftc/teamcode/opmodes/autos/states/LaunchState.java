@@ -18,7 +18,11 @@ public class LaunchState<D> extends ReusableState<D, Void> {
 	public int previousShots;
 
 	public LaunchState(Function<D, Void> dataProvider, AutoState<D> next){
-		super(dataProvider, next);
+		super("LAUNCH", dataProvider, next);
+	}
+
+	public LaunchState(String name, Function<D, Void> dataProvider, AutoState<D> next){
+		super(name, dataProvider, next);
 	}
 
 	@Override

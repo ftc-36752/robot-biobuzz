@@ -12,7 +12,10 @@ import java.util.function.Function;
 
 public class ParkState<D> extends ReusableState<D, Void> {
 	public ParkState(Function<D, Void> dataProvider, AutoState<D> next){
-		super(dataProvider, next);
+		super("Park", dataProvider, next);
+	}
+	public ParkState(String name, Function<D, Void> dataProvider, AutoState<D> next){
+		super(name, dataProvider, next);
 	}
 
 	@Override

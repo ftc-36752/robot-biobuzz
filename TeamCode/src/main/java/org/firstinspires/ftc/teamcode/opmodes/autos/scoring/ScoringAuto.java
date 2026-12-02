@@ -5,6 +5,7 @@ import com.pedropathing.math.Pose;
 import org.firstinspires.ftc.teamcode.opmodes.autos.AutoBase;
 import org.firstinspires.ftc.teamcode.opmodes.autos.AutoContext;
 import org.firstinspires.ftc.teamcode.opmodes.autos.AutoState;
+import org.firstinspires.ftc.teamcode.opmodes.autos.ReusableState;
 import org.firstinspires.ftc.teamcode.opmodes.autos.states.AimState;
 import org.firstinspires.ftc.teamcode.opmodes.autos.states.FinishedState;
 import org.firstinspires.ftc.teamcode.opmodes.autos.states.LaunchState;
@@ -23,7 +24,7 @@ public class ScoringAuto extends AutoBase<Void> {
 	private AutoState<Void> finished;
 
 	@Override
-	protected void initialise() {
+	protected void initialise(){
 		finished = new FinishedState<>();
 
 		park = new ParkState<>(
@@ -41,25 +42,24 @@ public class ScoringAuto extends AutoBase<Void> {
 				launch
 		);
 
-		waitForTip = new AutoState<Void>() {
+		waitForTip = new ReusableState<Void, Void>(
+				"Wait for tip", data -> null, aim
+		) {
 			@Override
-			public AutoState<Void> update(
-					AutoContext ctx,
-					Void data
-			) {
+			public boolean onUpdate(AutoContext ctx, Void data){
 				Vision.TagData tag = ctx.robot.vision.detect();
-				return tag != null ? aim : this;
+				return tag != null;
 			}
 		};
 	}
 
 	@Override
-	protected AutoState<Void> initialState() {
+	protected AutoState<Void> initialState(){
 		return waitForTip;
 	}
 
 	@Override
-	protected AutoState<Void> parkState() {
+	protected AutoState<Void> parkState(){
 		return park;
 	}
 }

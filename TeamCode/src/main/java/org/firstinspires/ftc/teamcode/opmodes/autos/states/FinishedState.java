@@ -5,7 +5,7 @@ import org.firstinspires.ftc.teamcode.opmodes.autos.ReusableState;
 
 public class FinishedState<D> extends ReusableState<D, Void> {
 	public FinishedState(){
-		super(data -> null, null);
+		super("Finished", data -> null, null);
 	}
 
 	@Override
