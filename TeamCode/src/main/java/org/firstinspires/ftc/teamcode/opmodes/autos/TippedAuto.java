@@ -12,9 +12,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Vision;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-@Autonomous(name = "Scoring Auto", group = "Linear OpMode",
-		preselectTeleOp = "Drive")
-public class ScoringAuto extends AutoBase<Void> {
+@Autonomous(name = "Tipped Auto", group = "1Auto", preselectTeleOp = "Drive")
+public class TippedAuto extends AutoBase<Void> {
 	private AutoState<Void> waitForTip;
 	private AutoState<Void> aim;
 	private AutoState<Void> launch;

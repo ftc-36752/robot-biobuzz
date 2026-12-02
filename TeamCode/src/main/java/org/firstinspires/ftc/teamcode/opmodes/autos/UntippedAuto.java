@@ -17,8 +17,8 @@ import org.firstinspires.ftc.teamcode.autonomous.states.ParkState;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
-@Autonomous(name = "Audience Auto", group = "Linear OpMode", preselectTeleOp = "Drive")
-public class AudienceAuto extends AutoBase<Void> {
+@Autonomous(name = "Untipped Auto", group = "1Auto", preselectTeleOp = "Drive")
+public class UntippedAuto extends AutoBase<Void> {
 	private AutoState<Void> initialAim;
 	private AutoState<Void> firstLaunch;
 	private AutoState<Void> collect;
@@ -71,7 +71,7 @@ public class AudienceAuto extends AutoBase<Void> {
 
 		collect = new ReusableState<Void, Void>(
 				"Collect", data -> null, shootMove
-		){
+		) {
 			private Pose collectStart;
 			private Pose collectBack;
 			private int sweeps;
