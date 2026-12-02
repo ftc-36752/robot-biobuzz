@@ -1,15 +1,13 @@
-package org.firstinspires.ftc.teamcode.opmodes.autos.scoring;
+package org.firstinspires.ftc.teamcode.opmodes.autos;
 
-import com.pedropathing.math.Pose;
-
-import org.firstinspires.ftc.teamcode.opmodes.autos.AutoBase;
-import org.firstinspires.ftc.teamcode.opmodes.autos.AutoContext;
-import org.firstinspires.ftc.teamcode.opmodes.autos.AutoState;
-import org.firstinspires.ftc.teamcode.opmodes.autos.ReusableState;
-import org.firstinspires.ftc.teamcode.opmodes.autos.states.AimState;
-import org.firstinspires.ftc.teamcode.opmodes.autos.states.FinishedState;
-import org.firstinspires.ftc.teamcode.opmodes.autos.states.LaunchState;
-import org.firstinspires.ftc.teamcode.opmodes.autos.states.ParkState;
+import org.firstinspires.ftc.teamcode.autonomous.AutoBase;
+import org.firstinspires.ftc.teamcode.autonomous.AutoContext;
+import org.firstinspires.ftc.teamcode.autonomous.AutoState;
+import org.firstinspires.ftc.teamcode.autonomous.ReusableState;
+import org.firstinspires.ftc.teamcode.autonomous.states.AimState;
+import org.firstinspires.ftc.teamcode.autonomous.states.FinishedState;
+import org.firstinspires.ftc.teamcode.autonomous.states.LaunchState;
+import org.firstinspires.ftc.teamcode.autonomous.states.ParkState;
 import org.firstinspires.ftc.teamcode.subsystems.Vision;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;

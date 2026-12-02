@@ -1,7 +1,7 @@
-package org.firstinspires.ftc.teamcode.opmodes.autos.states;
+package org.firstinspires.ftc.teamcode.autonomous.states;
 
-import org.firstinspires.ftc.teamcode.opmodes.autos.AutoContext;
-import org.firstinspires.ftc.teamcode.opmodes.autos.ReusableState;
+import org.firstinspires.ftc.teamcode.autonomous.AutoContext;
+import org.firstinspires.ftc.teamcode.autonomous.ReusableState;
 
 public class FinishedState<D> extends ReusableState<D, Void> {
 	public FinishedState(){

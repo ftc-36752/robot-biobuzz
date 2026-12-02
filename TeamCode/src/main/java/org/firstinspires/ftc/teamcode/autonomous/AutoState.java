@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes.autos;
+package org.firstinspires.ftc.teamcode.autonomous;
 
 /**
  * Represents a state in an autonomous routine.

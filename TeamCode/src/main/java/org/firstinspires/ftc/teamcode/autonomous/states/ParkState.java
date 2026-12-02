@@ -1,12 +1,12 @@
-package org.firstinspires.ftc.teamcode.opmodes.autos.states;
+package org.firstinspires.ftc.teamcode.autonomous.states;
 
 import static com.pedropathing.api.Paths.line;
 
 import com.pedropathing.math.Pose;
 
-import org.firstinspires.ftc.teamcode.opmodes.autos.AutoContext;
-import org.firstinspires.ftc.teamcode.opmodes.autos.AutoState;
-import org.firstinspires.ftc.teamcode.opmodes.autos.ReusableState;
+import org.firstinspires.ftc.teamcode.autonomous.AutoContext;
+import org.firstinspires.ftc.teamcode.autonomous.AutoState;
+import org.firstinspires.ftc.teamcode.autonomous.ReusableState;
 
 import java.util.function.Function;
 

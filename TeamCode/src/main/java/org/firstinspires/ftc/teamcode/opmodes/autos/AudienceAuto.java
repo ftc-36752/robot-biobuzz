@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes.autos.audience;
+package org.firstinspires.ftc.teamcode.opmodes.autos;
 
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
@@ -6,14 +6,14 @@ import static com.pedropathing.api.Paths.line;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-import org.firstinspires.ftc.teamcode.opmodes.autos.AutoBase;
-import org.firstinspires.ftc.teamcode.opmodes.autos.AutoContext;
-import org.firstinspires.ftc.teamcode.opmodes.autos.AutoState;
-import org.firstinspires.ftc.teamcode.opmodes.autos.ReusableState;
-import org.firstinspires.ftc.teamcode.opmodes.autos.states.AimState;
-import org.firstinspires.ftc.teamcode.opmodes.autos.states.FinishedState;
-import org.firstinspires.ftc.teamcode.opmodes.autos.states.LaunchState;
-import org.firstinspires.ftc.teamcode.opmodes.autos.states.ParkState;
+import org.firstinspires.ftc.teamcode.autonomous.AutoBase;
+import org.firstinspires.ftc.teamcode.autonomous.AutoContext;
+import org.firstinspires.ftc.teamcode.autonomous.AutoState;
+import org.firstinspires.ftc.teamcode.autonomous.ReusableState;
+import org.firstinspires.ftc.teamcode.autonomous.states.AimState;
+import org.firstinspires.ftc.teamcode.autonomous.states.FinishedState;
+import org.firstinspires.ftc.teamcode.autonomous.states.LaunchState;
+import org.firstinspires.ftc.teamcode.autonomous.states.ParkState;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
