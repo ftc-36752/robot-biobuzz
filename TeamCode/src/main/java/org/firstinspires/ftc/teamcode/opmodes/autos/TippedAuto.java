@@ -22,6 +22,7 @@ public class TippedAuto extends AutoBase<Void> {
 
 	@Override
 	protected void initialise(){
+		ctx.follower.setPose(ctx.poseFactory.of(120, -50, 0));
 		finished = new FinishedState<>();
 
 		park = new ParkState<>(
