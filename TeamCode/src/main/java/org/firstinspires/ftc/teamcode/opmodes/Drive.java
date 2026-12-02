@@ -16,6 +16,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Vision;
 import org.firstinspires.ftc.teamcode.utils.Alliance;
+import org.firstinspires.ftc.teamcode.utils.PoseStorage;
 import org.firstinspires.ftc.teamcode.utils.ToggleAction;
 
 @TeleOp(name = "Drive", group = "1TeleOp")
@@ -35,9 +36,7 @@ public class Drive extends OpMode {
 		follower = robot.pedro.follower;
 		telemetry = robot.telemetry;
 
-		follower.setPose(
-				PoseFactory.radians().of(0, 0, 0)
-		);
+		follower.setPose(PoseStorage.getPose());
 
 		launchToggle = new ToggleAction();
 		intakeToggle = new ToggleAction();
