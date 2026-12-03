@@ -155,9 +155,10 @@ public class Drive extends OpMode {
 
 	@Override
 	public void stop(){
+		// The SDK puts motors/servos into a safe state once the OpMode stops, and iterative
+		// OpModes are not allowed to command actuators from stop() (writes are ignored), so
+		// only non-actuator cleanup belongs here.
 		robot.pedro.stop();
-		robot.launcher.stop();
-		robot.intake.stop();
 		robot.vision.close();
 	}
 }
