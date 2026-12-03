@@ -62,9 +62,10 @@ public class Vision {
 
 		if(!modeSet){
 			ExposureControl exposureControl = visionPortal.getCameraControl(ExposureControl.class);
-			exposureControl.setMode(ExposureControl.Mode.Manual);
-			modeSet = true;
-			if (!modeSet) return;
+			if (exposureControl != null) {
+				exposureControl.setMode(ExposureControl.Mode.Manual);
+				modeSet = true;
+			}
 		}
 
 		if (exposure != lastExposure) {
