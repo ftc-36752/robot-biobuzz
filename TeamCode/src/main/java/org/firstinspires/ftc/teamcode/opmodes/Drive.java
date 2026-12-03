@@ -136,6 +136,7 @@ public class Drive extends OpMode {
 		//    Telemetry    //
 		// --------------- //
 		Alliance.addTelemetry(telemetry);
+		telemetry.addData("Battery", "%.2f V", robot.voltageSensor.getVoltage());
 
 		telemetry.addLine();
 		robot.pedro.addTelemetry(telemetry);
