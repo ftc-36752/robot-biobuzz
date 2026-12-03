@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import static org.firstinspires.ftc.teamcode.RobotConfig.Autonomous.*;
 
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
+import org.firstinspires.ftc.teamcode.utils.Alliance;
 import org.firstinspires.ftc.teamcode.utils.PoseStorage;
 
 public abstract class AutoBase<D> extends LinearOpMode {
@@ -33,6 +34,16 @@ public abstract class AutoBase<D> extends LinearOpMode {
 		AutoState<D> forcedPark = parkState();
 
 		initialise();
+
+		while(opModeInInit()){
+			Alliance.updateFromGamepad(gamepad1, telemetry);
+			robot.pedro.update();
+
+			telemetry.addLine();
+			robot.pedro.addTelemetry(telemetry);
+			telemetry.update();
+		}
+
 		waitForStart();
 
 		if(isStopRequested()) return;
