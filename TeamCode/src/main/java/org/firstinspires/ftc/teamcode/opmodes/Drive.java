@@ -68,9 +68,13 @@ public class Drive extends OpMode {
 		// ---------------- //
 		//    Drivetrain    //
 		// ---------------- //
-		double forward = -gamepad1.left_stick_y;
-		double strafe = -gamepad1.left_stick_x;
-		double turn = -gamepad1.right_stick_x;
+		double speedScale = gamepad1.left_bumper
+				? driveSpeedMultiplier * slowModeMultiplier
+				: driveSpeedMultiplier;
+
+		double forward = -gamepad1.left_stick_y * speedScale;
+		double strafe = -gamepad1.left_stick_x * speedScale;
+		double turn = -gamepad1.right_stick_x * speedScale;
 
 		if(tagData != null){
 			robot.aimController.update(tagData.range);
@@ -78,9 +82,9 @@ public class Drive extends OpMode {
 		}
 
 		DrivePowers powers = ManualDrive.fieldCentric(
-				forward * driveSpeedMultiplier,
-				strafe * driveSpeedMultiplier,
-				turn * driveSpeedMultiplier,
+				forward,
+				strafe,
+				turn,
 				follower.pose().heading()
 		);
 

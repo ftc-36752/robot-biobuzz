@@ -6,6 +6,8 @@ import com.acmerobotics.dashboard.config.Config;
 public class RobotConfig {
 	public static double driveSpeedMultiplier = 1.0;
 
+	public static double slowModeMultiplier = 0.35;
+
 	public static class Autonomous {
 		public static double AUTO_DURATION = 30.0;
 		public static double PARK_THRESHOLD = 5.0;
